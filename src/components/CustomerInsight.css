@@ -1,0 +1,243 @@
+/* CustomerInsight.css */
+
+/* --- Base & Variables --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); /* Example Font */
+
+:root {
+  /* Core Colors (Inspired by Images - adjust as needed) */
+  --body-bg: #f8fafc; /* Slate 50 / Very light gray */
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0; /* Slate 200 */
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07);
+
+  --text-primary: #334155; /* Slate 700 */
+  --text-secondary: #64748b; /* Slate 500 */
+  --text-muted: #94a3b8; /* Slate 400 */
+  --text-heading: #0f172a; /* Slate 900 */
+  --text-label: #475569; /* Slate 600 */
+
+  /* Primary/Accent Colors (Adjust based on preference) */
+  --primary-color: #2563eb; /* Blue 600 */
+  --primary-bg-light: #dbeafe; /* Blue 100 */
+  --indigo-color: #4f46e5; /* Indigo 600 */
+  --indigo-bg-light: #e0e7ff; /* Indigo 100 */
+  --green-color: #16a34a; /* Green 600 */
+  --green-bg-light: #dcfce7; /* Green 100 */
+  --red-color: #dc2626; /* Red 600 */
+  --red-bg-light: #fee2e2; /* Red 100 */
+  --purple-color: #9333ea; /* Purple 600 */
+  --purple-bg-light: #f3e8ff; /* Purple 100 */
+  --amber-color: #d97706; /* Amber 600 */
+  --amber-bg-light: #fef3c7; /* Amber 100 */
+  --teal-color: #0d9488; /* Teal 600 */
+  --teal-bg-light: #ccfbf1; /* Teal 100 */
+  --emerald-color: #059669; /* Emerald 600 */
+  --emerald-bg-light: #a7f3d0; /* Emerald 100 */
+
+
+  /* Typography & Spacing */
+  --font-sans: 'Inter', sans-serif;
+  --border-radius: 0.75rem; /* rounded-xl */
+  --padding-base: 1.25rem; /* p-5 */
+  --padding-md: 1.5rem; /* p-6 */
+  --gap-base: 1.5rem; /* gap-6 */
+  --gap-md: 2rem; /* gap-8 */
+}
+
+/* --- Base & Layout --- */
+/* Apply styles to your main app container if needed, otherwise scope to this component */
+.dashboard-page-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--body-bg); /* Use background color */
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dashboard-main-content {
+  flex: 1;
+  overflow-y: auto; /* Allow content to scroll */
+  padding: var(--padding-base);
+}
+@media (min-width: 640px) { .dashboard-main-content { padding: var(--padding-md); } }
+@media (min-width: 1024px) { .dashboard-main-content { padding: 2rem; } }
+@media (min-width: 1280px) { .dashboard-main-content { padding: 2.5rem; } }
+
+
+.dashboard-title {
+  font-size: 1.5rem; line-height: 2rem;
+  font-weight: 700; color: var(--text-heading); margin-bottom: var(--gap-base);
+}
+@media (min-width: 768px) { .dashboard-title { font-size: 1.875rem; line-height: 2.25rem; margin-bottom: var(--gap-md); } }
+
+/* --- Grid Layouts --- */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; margin-bottom: var(--gap-base);
+}
+@media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: var(--gap-md); } }
+@media (min-width: 1024px) { .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.main-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: var(--gap-base); }
+@media (min-width: 768px) { .main-grid { gap: var(--gap-md); } }
+@media (min-width: 1024px) { .main-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.main-grid-left-col { display: flex; flex-direction: column; gap: var(--gap-base); }
+@media (min-width: 768px) { .main-grid-left-col { gap: var(--gap-md); } }
+@media (min-width: 1024px) { .main-grid-left-col { grid-column: span 2 / span 2; } }
+
+.main-grid-right-col { display: flex; flex-direction: column; gap: var(--gap-base); }
+@media (min-width: 768px) { .main-grid-right-col { gap: var(--gap-md); } }
+@media (min-width: 1024px) { .main-grid-right-col { grid-column: span 1 / span 1; } }
+
+/* --- Card Component Styling --- */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out; /* Added transform */
+}
+.card:hover {
+   box-shadow: var(--card-shadow-hover);
+   /* Optional: Slight lift on hover */
+   /* transform: translateY(-2px); */
+}
+
+.card-header {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  padding: var(--padding-base); padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--card-border); /* Added back subtle border */
+}
+@media (min-width: 768px) { .card-header { padding: var(--padding-md); padding-bottom: 1rem;} }
+
+.card-title {
+  font-size: 1rem; font-weight: 600; color: var(--text-heading);
+  display: flex; align-items: center; gap: 0.5rem; /* Added gap */
+  line-height: 1.2;
+}
+.card-title-icon { width: 1rem; height: 1rem; opacity: 0.8; color: inherit; /* Inherit color or set specific */ }
+.card-title .text-blue-600 { color: var(--primary-color); } /* Example if icon color needs specific targeting */
+.card-title .text-emerald-600 { color: var(--emerald-color); }
+.card-title .text-purple-600 { color: var(--purple-color); }
+.card-title .text-amber-600 { color: var(--amber-color); }
+.card-title .text-red-500 { color: var(--danger-color); }
+
+
+.card-description { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.125rem; }
+
+.card-content { padding: var(--padding-base); padding-top: 1rem; /* Adjusted top padding */}
+.card-content-chart { padding: 1rem 0.75rem; /* Adjusted padding for charts */ }
+.quick-insights-content { padding: 0.75rem var(--padding-base) var(--padding-base) var(--padding-base); }
+
+
+/* --- KPI Card Specific Styling (Alternative Style - closer to image) --- */
+.kpi-card {
+  display: flex; align-items: center; padding: 1rem;
+  background-color: var(--primary-bg-light); /* Light blue background */
+  border-radius: 0.5rem; /* Slightly less rounded */
+  border: 1px solid #bee3f8; /* Lighter blue border */
+  box-shadow: none; /* Flatter look */
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+.kpi-card:hover {
+  background-color: #ebf8ff; /* Slightly different blue on hover */
+  border-color: #90cdf4;
+}
+
+.kpi-icon-wrapper {
+  padding: 0.5rem; border-radius: 9999px; margin-right: 0.75rem; flex-shrink: 0;
+  background-color: var(--card-bg); /* White background for icon */
+  box-shadow: var(--card-shadow);
+}
+.kpi-icon { width: 1.125rem; height: 1.125rem; }
+
+/* KPI Icon Colors */
+.kpi-icon-blue svg { color: var(--primary-color); }
+.kpi-icon-indigo svg { color: var(--indigo-color); }
+.kpi-icon-green svg { color: var(--success-color); }
+.kpi-icon-red svg { color: var(--danger-color); }
+.kpi-icon-purple svg { color: var(--purple-color); }
+
+
+.kpi-label {
+  font-size: 0.7rem; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.1rem;
+}
+.kpi-value { font-size: 1.2rem; font-weight: 700; color: var(--text-heading); line-height: 1.2; }
+.kpi-value-green { color: var(--success-color); }
+.kpi-value-red { color: var(--danger-color); }
+.k-input {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--card-border);
+  max-width: 80px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  color: var(--text-heading); /* <-- ADD THIS LINE */
+  background-color: #fff; /* Optional: ensure background is white */
+}
+
+/* --- Chart Styling --- */
+.recharts-responsive-container { min-width: 100%; min-height: 250px; }
+
+.chart-grid { stroke: var(--card-border); stroke-dasharray: 3 3; }
+.chart-axis { font-size: 10px; fill: var(--text-secondary); }
+.chart-axis .recharts-cartesian-axis-line,
+.chart-axis .recharts-cartesian-axis-tick-line { display: none; }
+.chart-yaxis-category { font-weight: 500; fill: var(--text-label); }
+.chart-bar-label { fill: var(--text-label); font-size: 10px; }
+.chart-bar .recharts-bar-rectangle { transition: filter 0.2s ease-in-out; }
+.chart-bar:hover .recharts-bar-rectangle { filter: brightness(1.1); } /* Example hover */
+
+/* Custom Tooltip base style */
+.custom-recharts-tooltip {
+  background-color: rgba(255, 255, 255, 0.98); border: 1px solid var(--card-border);
+  border-radius: 0.375rem; padding: 0.5rem 0.75rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  backdrop-filter: blur(4px);
+}
+.tooltip-label { font-size: 0.8rem; font-weight: 600; color: var(--text-heading); margin-bottom: 0.25rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.25rem;}
+.tooltip-desc { font-size: 0.75rem; color: var(--text-primary); }
+.tooltip-desc span { font-weight: 500; }
+
+
+/* --- Quick Insights List Styling --- */
+.quick-insights-content { font-size: 0.8125rem; }
+.insight-section { margin-bottom: 1.25rem; }
+.insight-section:last-child { margin-bottom: 0; }
+.insight-section-title { font-weight: 600; margin-bottom: 0.75rem; color: var(--text-label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--card-border); padding-bottom: 0.25rem;}
+.insight-separator { display: none; /* Remove hr if sections have titles/borders */}
+
+.quick-insights-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.quick-insights-list li { font-size: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px dashed #e2e8f0; display: flex; justify-content: space-between; align-items: center; transition: background-color 0.2s ease; }
+.quick-insights-list li:hover { background-color: #f8fafc; /* Slight hover */ }
+.quick-insights-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.insight-label { color: var(--text-primary); display: flex; align-items: center; }
+.insight-rank { font-weight: 600; color: var(--text-muted); margin-right: 0.375rem; font-size: 0.65rem;}
+.product-pair { font-weight: 500; color: var(--secondary-color); }
+.insight-value { font-weight: 600; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 0.25rem; }
+.insight-value.revenue { background-color: var(--green-bg-light); color: #15803d; /* Darker green */ }
+.insight-value.pair-count { background-color: #f3f4f6; color: var(--text-secondary); }
+
+
+/* --- Loading / Error Specific Styles --- */
+.loading-indicator { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 20rem; color: var(--text-secondary); }
+.loading-spinner { width: 2rem; height: 2rem; margin-bottom: 0.75rem; color: var(--indigo-color); animation: spin 1s linear infinite; }
+.loading-message { font-size: 0.875rem; }
+
+.error-display { padding: 1rem; margin: 1rem 0; text-align: center; color: var(--danger-color); background-color: var(--danger-bg-light); border: 1px solid #fca5a5 /* Red 300 */; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; box-shadow: var(--card-shadow); }
+.error-icon { width: 1.25rem; height: 1.25rem; margin-right: 0.5rem; flex-shrink: 0; }
+.error-message { font-size: 0.875rem; font-weight: 500; }
+
+/* --- No Data Message --- */
+.no-data-message { text-align: center; color: var(--text-muted); padding: 2.5rem 1rem; font-size: 0.875rem; font-style: italic; }
+
+
+/* --- Animation --- */
+@keyframes spin { to { transform: rotate(360deg); } }

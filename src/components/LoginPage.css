@@ -1,0 +1,93 @@
+
+.login-container {
+  display: flex;
+  background: url('../assets/background.png') no-repeat center center;
+  font-family: 'Agrandir', sans-serif;
+  overflow: hidden; 
+  height: 100vh; /* Full viewport height */
+  width: 100vw; /* Full viewport width */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Left Section */
+.login-left {
+  flex: 1;
+}
+
+/* Right Section */
+.login-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  color: white;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+input {
+  background: transparent;
+  border: 1px solid white;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  color: white;
+  font-size: 1rem;
+  border-radius: 5px;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.login-button {
+  background: linear-gradient(to right, #38b6ff, #5559b8);
+  border: none;
+  padding: 0.8rem;
+  font-size: 1rem;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-button:hover {
+  background: linear-gradient(to right, #5559b8, #38b6ff);
+}
+
+.create-account {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  text-align: center; /* Center aligns the text */
+}
+
+.create-account a {
+  color: white;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.login-button:focus {
+  outline: 2px solid #38b6ff;
+  outline-offset: 2px;
+}

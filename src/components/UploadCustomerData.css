@@ -1,0 +1,167 @@
+/* General Styles */
+.create-property-container {
+    display: flex;
+    height: 100vh; /* Full viewport height */
+    width: 100vw; /* Full viewport width */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .left-side {
+    flex: 1;
+  }
+  
+  .right-side {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+  }
+  
+  .steps-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  
+  .step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: grey;
+    color: #bbb;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  
+  .step.active {
+    background-color: white;
+    color: #000;
+    font-weight: bolder;
+  
+  }
+  
+  .line {
+    width: 80px;
+    height: 4px;
+    background-color: #888;
+    margin: 0 10px;
+  }
+  
+  .heading {
+    text-align: center;
+    color: #38b6ff;
+    font-size: 35px;
+    margin-bottom: 10px;
+  }
+  
+  .description {
+    text-align: center;
+    margin: 10px 0 30px;
+    font-size: 18px;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  label {
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+  
+  input,
+  select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: transparent;
+    color: white;
+    font-size: 14px;
+  }
+  
+  select {
+    appearance: none;
+    cursor: pointer;
+    
+  }
+  
+  .dropdown {
+    flex: 1;
+  }
+  select option {
+    background-color: #1f1f1f;
+    color: white;
+  }
+  
+  .dropdown + .dropdown {
+    margin-left: 20px;
+    
+  }
+  
+  .dropdowns {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  .next-button {
+    background: linear-gradient(90deg, #38b6ff, #5559b8);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bolder;
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+  
+  .next-button:hover {
+    opacity: 0.9;
+  }
+  .upload-box {
+    border: 2px dashed #ccc; /* Dashed border */
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    cursor: pointer; /* Make it clear it's draggable */
+  }
+  
+  .upload-box p {
+    margin-bottom: 10px;
+  }
+  
+  .upload-box button {
+    /* Style your browse button */
+    background-color: #38b6ff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .upload-message.success {
+    color: green;
+  }
+  
+  .upload-message.error {
+    color: red;
+  }
+  
+  /* Active steps and line */
+  .steps-bar .step.active, .steps-bar .line.active {
+      background-color: white; /* Or your desired active color */
+      color: black;
+  }

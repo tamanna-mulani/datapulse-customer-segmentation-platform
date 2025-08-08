@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <h1>Customer Insights Report V3</h1> ```
+    <style>
+        body {
+            font-family: 'Helvetica', sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+        h1, h2 {
+            color: #004080;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #e6f2ff;
+        }
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .metric-box {
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 180px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Customer Insights Report</h1>
+    <p>Generated on: {{ current_date }}</p>
+
+    <div class="section">
+                <h2>Key Metrics</h2>
+                <div class="metrics">
+                                <div class="metric-box"><strong>Total Revenue:</strong> ${{ metrics.total_revenue }}</div>
+                    <div class="metric-box"><strong>Transactions:</strong> {{ metrics.total_transactions }}</div>
+                    <div class="metric-box"><strong>AOV:</strong> ${{ metrics.aov }}</div>
+                    <div class="metric-box"><strong>New Users:</strong> {{ metrics.new_users }}</div>
+                    <div class="metric-box"><strong>Cancelled Orders:</strong> {{ metrics.cancelled_orders }}</div>
+                </div>
+            </div>
+
+    <div class="section">
+        <h2>Top Customer Segments by Revenue</h2>
+        <table>
+            <tr><th>Segment</th><th>Revenue (USD)</th></tr>
+            {% for segment, revenue in insights.top_segments_revenue.items() %}
+                <tr><td>{{ segment }}</td><td>${{ revenue }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Customer Acquisition Trends</h2>
+        {% for month, sources in insights.acquisition_trends.items() %}
+            <h3>{{ month }}</h3>
+            <table>
+                <tr><th>Source</th><th>Count</th></tr>
+                {% for source, count in sources.items() %}
+                    <tr><td>{{ source }}</td><td>{{ count }}</td></tr>
+                {% endfor %}
+            </table>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Churn Rate Over Time</h2>
+        <table>
+            <tr><th>Month</th><th>Churn Rate (%)</th></tr>
+            {% for month, rate in insights.churn_trends.items() %}
+                <tr><td>{{ month }}</td><td>{{ rate }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Top 5 Regions by Customer Count</h2>
+        <table>
+            <tr><th>Region</th><th>Count</th></tr>
+            {% for i in range(insights.state_distribution.labels|length) %}
+                <tr>
+                    <td>{{ insights.state_distribution.labels[i] }}</td>
+                    <td>{{ insights.state_distribution.values[i] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Age Group Distribution</h2>
+        <table>
+            <tr><th>Age Group</th><th>Users</th></tr>
+            {% for i in range(insights.age_distribution.labels|length) %}
+                <tr>
+                    <td>{{ insights.age_distribution.labels[i] }}</td>
+                    <td>{{ insights.age_distribution.values[i] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Customer Engagement Averages</h2>
+        <table>
+            <tr><th>Website Visits</th><th>Emails Opened</th><th>Social Media Interactions</th></tr>
+            <tr>
+                <td>{{ insights.customer_engagement.website_visits }}</td>
+                <td>{{ insights.customer_engagement.emails_opened }}</td>
+                <td>{{ insights.customer_engagement.social_media_interactions }}</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
